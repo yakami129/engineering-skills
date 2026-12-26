@@ -1,6 +1,6 @@
 ---
 name: grill-me
-description: Interview the user over several rounds to work through requirements, technical approach, UI/UX, edge cases, and trade-offs, then write a structured spec to docs/exec-plans/. Use when the user wants requirements clarified, an interview, a SPEC or PRD, or to ask everything before work starts. Invoke with /grill-me.
+description: Interview the user over several rounds to work through requirements, technical approach, UI/UX, edge cases, trade-offs, and acceptance criteria, then write a structured spec to docs/exec-plans/ (or the repository's spec path). Use when the user wants requirements clarified, an interview, a SPEC or PRD, or acceptance criteria agreed before work starts. Invoke with /grill-me.
 disable-model-invocation: true
 ---
 
@@ -33,7 +33,11 @@ Ask every interview question through the structured question tool where you can.
   - have the user choose or trade off (for example, which side they lean to when A and B conflict)
   - confirm key decisions (scope, acceptance criteria, the level of each non-functional requirement)
 - **How to use it:**
-  - Each round, group 2–5 questions by dimension and present them in one call. Split the round across calls if the tool limits how many questions it takes.
+  - Decide whether to ask **1 question** or **2–5 questions** in a round based on decision dependencies:
+    - **Ask 1 question** when the decision is a high-leverage root or branching choice whose answer will reshape or invalidate downstream questions, or when a single trade-off is complex enough to warrant focused discussion.
+    - **Ask 2–5 questions in one call** when multiple open questions are **mutually independent** and all their prerequisites are already settled (e.g., independent scope boundaries, preferences, constraints, or non-goals). Split the round across calls if the tool limits how many questions it takes.
+    - **Never bundle dependent questions in the same round**: if question B depends on the answer to question A, defer B to the next round.
+  - Verify facts in the codebase yourself instead of asking the user. When a clear default exists, put your recommended option first (`(Recommended)`).
   - Turn deep questions that resist fixed options into "single choice + other (please add)", or break them into several choosable options.
   - After the user answers, summarise in plain language, then start the next round.
 - **Only when no such tool is available:** fall back to planned, grouped, multi-round questions in the conversation, keeping the same interview rhythm.
@@ -63,9 +67,9 @@ A complete interview usually needs to reach all of these dimensions; adjust the 
    - that the output is a spec, used for the design and implementation that follow
 
 2. **Confirm the output location.**
-   - Write the spec to `docs/exec-plans/YYYY-MM-DD-<slug>.md`, for example `docs/exec-plans/2026-06-21-terminal-ime-paste.md`. `YYYY-MM-DD` is the date the spec is written; `<slug>` is a name you generate from the subject: two to five lowercase English words joined by hyphens, naming what is being built.
+   - Follow the target repository's design or spec document convention (see [COVERAGE.md §11](COVERAGE.md#11-repository-spec-artifact)). Otherwise write the spec to `docs/exec-plans/YYYY-MM-DD-<slug>.md`, for example `docs/exec-plans/2026-06-21-terminal-ime-paste.md` (`YYYY-MM-DD` is the date the spec is written; `<slug>` is two to five lowercase English words joined by hyphens, naming what is being built).
    - Propose the full path to the user. If they name another path in this session, use theirs.
-   - If `docs/exec-plans/` doesn't exist, create it when you actually write the file.
+   - Create the parent directory only when writing the file.
 
 3. **Extract what is already known.**
    - If the user opened with a long description, don't start asking yet. First pull out the key points:
@@ -75,9 +79,9 @@ A complete interview usually needs to reach all of these dimensions; adjust the 
 
 ## Step 2: Interview by dimension over several rounds
 
-Work in a loop of "a small group of questions, then a summary", not a dozen questions at once.
+Work in a loop of "focused questions, then a summary", not a dozen questions at once.
 
-**Ask every round through the structured question tool.** Turn 2–5 of the dimension's example questions from [COVERAGE.md](COVERAGE.md) into the tool's options for the user to choose from or add to. After the user answers, summarise in plain language, then move on to the next dimension.
+**Ask every round through the structured question tool.** Pick the next unsettled decision(s) from [COVERAGE.md](COVERAGE.md) and turn them into options for the user to choose from or add to: ask **1 question** for a high-leverage branching decision or complex trade-off, or bundle **2–5 mutually independent questions** whose prerequisites are already settled. After the user answers, summarise in plain language, then move on to the next unblocked questions or dimension.
 
 ## Step 3: Interview style
 
@@ -90,7 +94,7 @@ Work in a loop of "a small group of questions, then a summary", not a dozen ques
   - Dig further only where the summary exposes something unclear or ambiguous.
 
 - **Control the pace.**
-  - Keep each round to 2–5 questions, and summarise after the user answers.
+  - Ask 1 question for branching or high-complexity decisions and 2–5 questions when multiple independent decisions are ready; never pack dependent questions into the same round, and summarise after the user answers.
   - If the user is clearly overwhelmed, pause, ask "Which part would you like to settle first?", and reprioritise.
 
 ## Step 4: Decide when to stop
@@ -110,14 +114,20 @@ If the user wants to keep digging into a dimension, run one or two more focused 
 
 ## Step 5: Draft the spec
 
-Use the structure in [SPEC-FORMAT.md](SPEC-FORMAT.md), adding or removing sections to fit the subject.
+Use the target repository's spec structure (see [COVERAGE.md §11](COVERAGE.md#11-repository-spec-artifact)) or [SPEC-FORMAT.md](SPEC-FORMAT.md), adding or removing sections to fit the subject. Present every independently testable acceptance criterion in an **AC table** with a stable ID (e.g. `AC-01`; keep the ID on rename and do not reuse deleted IDs) covering starting state, action, observable outcome, test boundary, verification command, and any gaps or substitute limits. Confirm the AC table and verification plan with the spec, and leave test generation and execution for implementation.
+
+Keep the spec readable and focused on design:
+
+- **Design in the body, reference details in the appendix.** Do not mix long low-level function signatures, sprawling parameter lists, full schemas/DDLs, exhaustive enumerations, or per-file change paths into prose. Explain the problem, boundaries, layers, and flows with short paragraphs (2–4 lines), architecture or flow diagrams (Mermaid or concise text diagrams), responsibility tables, and minimal wiring or state skeletons (typically ≤15 lines). Move complete cross-language method signature matrices, full schemas/DDLs, exhaustive enum tables, file-by-file migration tables, and glossary/ADR drafts to a trailing `## Appendix` / `附录` section.
+- **One through-line, each concept explained once.** Keep headings short and direct—avoid long colon-separated conclusion sentences or lists of nouns strung together with enumeration commas (顿号). Do not restate the same decision across sections, and do not repeat table contents as bullet lists underneath the table.
+- **Natural, readable prose.** Order sections by the questions a reader naturally asks next. Use natural word order and plain engineering terms, keep necessary function words for natural flow (e.g. Chinese 的/了 where they carry grammar or tone), and avoid nested parentheticals, empty slogans, hype words, templated "not A, but B" contrast sentences, and announcer transitions ("next we will look at…"). Before presenting the draft, read through headings and paragraph opening sentences to verify flow and catch repetition or awkward phrasing.
 
 Before writing the file, post the complete draft as markdown in the conversation and ask the user to read it through as a whole at least once, then revise it once with their additions.
 
 ## Step 6: Write the spec
 
-- **Default path:** `docs/exec-plans/YYYY-MM-DD-<slug>.md`, as agreed in Step 1.
-  - If `docs/exec-plans/` doesn't exist, create it before writing.
+- **Output path:** use the path agreed in Step 1 (default `docs/exec-plans/YYYY-MM-DD-<slug>.md`).
+  - Create the parent directory if needed.
   - If the user asks for another path, respect their choice.
 - **How to write it:**
   - Create or overwrite the file with the file editing tools available in the project.

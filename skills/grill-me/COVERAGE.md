@@ -83,4 +83,16 @@ Finally, make clear when it counts as done.
 
 - What must be true before you would call it ready to ship?
 - Which representative scenarios, once passing, would give you confidence?
-- Is automated acceptance testing needed, and roughly what should it cover?
+- What starting state, action, and observable result distinguish success from failure? Which interfaces and environments must demonstrate it?
+- Propose the test approach from the repository's capabilities. Confirm the AC table (each criterion with a stable ID such as `AC-01`, starting state, action, observable outcome, test boundary, verification command, and any gaps or limits of substitutes) with the draft.
+
+## 11. Repository spec artifact
+
+Follow the target repository's design or spec document conventions first; if it has none, use the default location and [SPEC-FORMAT.md](SPEC-FORMAT.md). Include the AC table in either format.
+
+- Write the spec to the target repository's design or spec document path when it defines one; otherwise default to `docs/exec-plans/YYYY-MM-DD-<slug>.md` (and keep implementation plans in the repository's plan directory if separate).
+- When writing an engineering design spec (or adapting [SPEC-FORMAT.md](SPEC-FORMAT.md) into a concise four-part layout), structure the first version into four parts: **Why（背景）**, **What（需求与边界）**, **How（方案设计）**, and **How to Verify（验收标准）**. Add **Check（方案复盘）** only after implementation, self-test, review, or rework finds a problem in the design.
+- **Why** states the motive for a feature. For a defect, review fix, or rework, state the **problem（问题）** and **root cause（根因）** when the cause is known.
+- **How** starts with a module or directory tree and a **design focus（设计焦点）** (one to three sentences). When modules, state, or cross-module calls are involved, illustrate core structures, core interfaces, and core state (`核心结构`, `核心接口`, `核心状态`) with minimal conceptual skeletons (typically ≤15 lines) whose comments explain boundaries, semantics, source, or lifecycle. Keep prose natural and readable—do not pile full function-signature lists, long schemas/DDLs, exhaustive enumerations, or per-file migration tables into the body; move detailed interface matrices, schemas/DDLs, exhaustive enum tables, file-by-file path migration tables, and supporting document drafts (such as glossary/ADR drafts) to a trailing `## Appendix` / `附录` section.
+- **How to Verify** uses a tree or hierarchical checklist paired with the AC table. Every leaf can be judged pass or fail, and the spec names the verification commands. Add end-to-end tests (`端到端测试`) or file checks (`文件检查`) only when they apply.
+- Do not leave `TODO`, `TBD`, empty sections, or vague placeholders.
