@@ -83,4 +83,5 @@ Finally, make clear when it counts as done.
 
 - What must be true before you would call it ready to ship?
 - Which representative scenarios, once passing, would give you confidence?
-- Is automated acceptance testing needed, and roughly what should it cover?
+- What starting state, action, and observable result distinguish success from failure? Which interfaces and environments must demonstrate it?
+- Propose the test approach from the repository's capabilities, and confirm each acceptance criterion's test boundary, verification command, and any limits of substitutes with the draft.

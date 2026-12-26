@@ -10,7 +10,10 @@
 
 - `SKILL.md` 正文改为仓库作者自己编写的采访模式技能（interview-spec）的英文版：必须使用结构化提问工具、十个采访维度、六个步骤（对齐期望、按维度分轮采访、采访风格、判断结束时机、起草 SPEC、写入 SPEC）以及简短示例。上游 `grilling` 的设计树、frontier 与推荐答案机制不再使用。
 - `COVERAGE.md`（各维度要弄清的内容与示例问题）与 `SPEC-FORMAT.md`（SPEC 模板）同样来自该采访模式，非上游文件。
-- SPEC 默认写入 `docs/exec-plans/YYYY-MM-DD-<slug>.md`，取代采访模式原来的 `docs/SPEC.md`。
+- 优先遵循目标仓库既有的设计/SPEC 文档路径与结构约定，未定义时默认写入 `docs/exec-plans/YYYY-MM-DD-<slug>.md`（取代采访模式原来的 `docs/SPEC.md`）。
+- 提问节奏按决策依赖关系自适应：高杠杆根/分叉决策或复杂权衡单问 1 题，彼此独立且前置条件已满足的问题一次打包问 2–5 题，禁止同轮捆绑有前置依赖的问题；能从代码库核实的事实自行核实，有明确默认项时将推荐项置首（`(Recommended)`）。
+- 验收标准细化为可判定验证方案：在第 10 维采访与起草 SPEC 时明确起始状态、动作、可观察结果、测试边界、验证命令及替代边界/缺口，随 SPEC 一并确认，测试生成与执行留到实现阶段。
+- 固化“正文讲设计、附录查细节”与自然易读的写作规范：`SKILL.md` 第 5 步明确正文/附录分工、一条主心骨与不重复原则、自然可读表达与提交前复核要求；`SPEC-FORMAT.md` 在模板说明中补充可选 `## Appendix` 通用约定。
 - 保留上游 `grill-with-docs` 的文档职责：读取同级 `domain-modeling` 技能维护术语表与 ADR（原为 Skill 工具调用，改为读取同级文件）。
 - 保留 `disable-model-invocation: true` 与 Codex 的 `allow_implicit_invocation: false`，维持手动调用；`description` 与 `agents/openai.yaml` 相应调整。
 

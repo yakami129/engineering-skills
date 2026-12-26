@@ -1,6 +1,6 @@
 # Spec format
 
-Default location: `docs/exec-plans/YYYY-MM-DD-<slug>.md` (see the Spec section of [SKILL.md](SKILL.md)). Adapt the structure to the subject: drop sections that don't apply and add ones it needs. Write each section only to the depth implementation needs; use glossary terms as defined and link ADRs rather than repeating their reasoning.
+Default location: `docs/exec-plans/YYYY-MM-DD-<slug>.md` (see the Spec section of [SKILL.md](SKILL.md)). Adapt the structure to the subject: drop sections that don't apply and add ones it needs. Write each section only to the depth implementation needs; use glossary terms as defined and link ADRs rather than repeating their reasoning. Keep the body focused on design, boundaries, and flow; move detailed reference material—such as full function signatures, cross-language API matrices, or file-by-file migration lists—into an optional `## Appendix` section at the end.
 
 ```markdown
 # [Feature name] SPEC
