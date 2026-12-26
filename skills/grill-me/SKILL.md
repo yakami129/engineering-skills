@@ -67,7 +67,7 @@ A complete interview usually needs to reach all of these dimensions; adjust the 
    - that the output is a spec, used for the design and implementation that follow
 
 2. **Confirm the output location.**
-   - Follow the target repository's design or spec document convention if it has one. Otherwise write the spec to `docs/exec-plans/YYYY-MM-DD-<slug>.md`, for example `docs/exec-plans/2026-06-21-terminal-ime-paste.md` (`YYYY-MM-DD` is the date the spec is written; `<slug>` is two to five lowercase English words joined by hyphens, naming what is being built).
+   - Follow the target repository's design or spec document convention (see [COVERAGE.md §11](COVERAGE.md#11-repository-spec-artifact)). Otherwise write the spec to `docs/exec-plans/YYYY-MM-DD-<slug>.md`, for example `docs/exec-plans/2026-06-21-terminal-ime-paste.md` (`YYYY-MM-DD` is the date the spec is written; `<slug>` is two to five lowercase English words joined by hyphens, naming what is being built).
    - Propose the full path to the user. If they name another path in this session, use theirs.
    - Create the parent directory only when writing the file.
 
@@ -114,11 +114,11 @@ If the user wants to keep digging into a dimension, run one or two more focused 
 
 ## Step 5: Draft the spec
 
-Use the target repository's spec structure or [SPEC-FORMAT.md](SPEC-FORMAT.md), adding or removing sections to fit the subject. For every acceptance criterion, state the starting state, action, observable outcome, test boundary, verification command, and any gaps or substitute limits in the draft, and confirm this verification plan with the spec; leave test generation and execution for implementation.
+Use the target repository's spec structure (see [COVERAGE.md §11](COVERAGE.md#11-repository-spec-artifact)) or [SPEC-FORMAT.md](SPEC-FORMAT.md), adding or removing sections to fit the subject. Present every independently testable acceptance criterion in an **AC table** with a stable ID (e.g. `AC-01`; keep the ID on rename and do not reuse deleted IDs) covering starting state, action, observable outcome, test boundary, verification command, and any gaps or substitute limits. Confirm the AC table and verification plan with the spec, and leave test generation and execution for implementation.
 
 Keep the spec readable and focused on design:
 
-- **Design in the body, reference details in the appendix.** Do not mix long low-level function signatures, sprawling parameter lists, or per-file change paths into prose. Explain the problem, boundaries, layers, and flows with short paragraphs (2–4 lines), architecture or flow diagrams (Mermaid or concise text diagrams), responsibility tables, and minimal wiring or state skeletons (typically ≤15 lines). Move complete cross-language method signature matrices, file-by-file migration tables, and glossary/ADR drafts to a trailing `Appendix` / `附录` section.
+- **Design in the body, reference details in the appendix.** Do not mix long low-level function signatures, sprawling parameter lists, full schemas/DDLs, exhaustive enumerations, or per-file change paths into prose. Explain the problem, boundaries, layers, and flows with short paragraphs (2–4 lines), architecture or flow diagrams (Mermaid or concise text diagrams), responsibility tables, and minimal wiring or state skeletons (typically ≤15 lines). Move complete cross-language method signature matrices, full schemas/DDLs, exhaustive enum tables, file-by-file migration tables, and glossary/ADR drafts to a trailing `## Appendix` / `附录` section.
 - **One through-line, each concept explained once.** Keep headings short and direct—avoid long colon-separated conclusion sentences or lists of nouns strung together with enumeration commas (顿号). Do not restate the same decision across sections, and do not repeat table contents as bullet lists underneath the table.
 - **Natural, readable prose.** Order sections by the questions a reader naturally asks next. Use natural word order and plain engineering terms, keep necessary function words for natural flow (e.g. Chinese 的/了 where they carry grammar or tone), and avoid nested parentheticals, empty slogans, hype words, templated "not A, but B" contrast sentences, and announcer transitions ("next we will look at…"). Before presenting the draft, read through headings and paragraph opening sentences to verify flow and catch repetition or awkward phrasing.
 
